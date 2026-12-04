@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Aliza — From Monish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #d8ecff 0%, #f7e6ff 46%, #ffe4ec 100%);
+      color: #231720;
+      padding: 14px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Floating Clouds & Hearts */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      filter: blur(0.4px);
+      animation: driftCloud linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 50%;
+    }
+    .c1 { width: 92px; height: 28px; top: 9%; left: -110px; animation-duration: 28s; }
+    .c1::before { width: 42px; height: 42px; top: -20px; left: 14px; }
+    .c1::after { width: 32px; height: 32px; top: -14px; left: 44px; }
+
+    .c2 { width: 110px; height: 32px; top: 24%; left: -130px; animation-duration: 36s; animation-delay: -10s; opacity: 0.7; }
+    .c2::before { width: 48px; height: 48px; top: -24px; left: 18px; }
+    .c2::after { width: 36px; height: 36px; top: -16px; left: 54px; }
+
+    .c3 { width: 84px; height: 24px; bottom: 14%; left: -100px; animation-duration: 32s; animation-delay: -18s; opacity: 0.75; }
+    .c3::before { width: 38px; height: 38px; top: -18px; left: 12px; }
+    .c3::after { width: 28px; height: 28px; top: -12px; left: 40px; }
+
+    .float-heart {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0;
+      animation: riseHeart linear infinite;
+    }
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 240px)); }
+    }
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.85) rotate(-8deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-108vh) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 395px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      z-index: 20;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.88);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      font-size: 17px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s;
+    }
+    .icon-btn:hover { transform: scale(1.06); }
+    .music-pill {
+      background: linear-gradient(135deg, #ff5c8a, #e62e6b);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(230,46,107,0.3);
+    }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      max-width: 395px;
+      background: rgba(255, 252, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px 20px 22px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(85, 45, 75, 0.14);
+      border: 1.5px solid rgba(255,255,255,0.96);
+      animation: fadeUp 0.38s ease;
+      position: relative;
+      z-index: 10;
+    }
+    .kicker {
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #9c7a8d;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    h1.serif-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(24px, 6.8vw, 29px);
+      line-height: 1.2;
+      color: #231720;
+      margin-bottom: 8px;
+    }
+    .italic-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.4;
+      color: #5c4753;
+      margin-bottom: 16px;
+    }
+
+    /* Teddy Media Frame */
+    .teddy-frame {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 12px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff6f8;
+      box-shadow: 0 8px 20px rgba(255, 110, 150, 0.16);
+      position: relative;
+      animation: bearBob 2.6s ease-in-out infinite;
+    }
+    .teddy-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @keyframes bearBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .teddy-frame.shake {
+      animation: bearShake 0.35s ease;
+    }
+    @keyframes bearShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px) rotate(-3deg); }
+      75% { transform: translateX(7px) rotate(3deg); }
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      margin: 5px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.96); }
+    .btn-pink {
+      background: linear-gradient(135deg, #ff5c8a, #e62e6b);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(230, 46, 107, 0.3);
+    }
+    .btn-soft {
+      background: #f1ebf0;
+      color: #4a3944;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffc107, #f59e0b);
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(245, 158, 11, 0.3);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* Runaway YES */
+    .dodge-arena {
+      position: relative;
+      min-height: 125px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .runaway-btn {
+      background: #231922;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 18px rgba(35, 25, 34, 0.22);
+    }
+
+    /* Typewriter Letter */
+    .letter-card {
+      background: #fffdf7;
+      border: 1.5px solid #f4e5c4;
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: left;
+      position: relative;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 16px rgba(245, 198, 105, 0.08);
+    }
+    .letter-watermark-heart {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 46px;
+      color: rgba(255, 180, 198, 0.28);
+      pointer-events: none;
+      user-select: none;
+    }
+    .letter-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 24px;
+      color: #241720;
+      margin-bottom: 4px;
+    }
+    .writing-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #d97706;
+      margin-bottom: 10px;
+    }
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.48;
+      color: #2e1f28;
+      min-height: 145px;
+      white-space: pre-line;
+    }
+    .cursor-blink {
+      display: inline-block;
+      color: #e62e6b;
+      font-weight: 700;
+      animation: blinkCursor 0.75s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .letter-sign {
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 18px;
+      color: #c2185b;
+      margin-top: 10px;
+      min-height: 24px;
+    }
+
+    /* Forgiveness Meter */
+    .meter-track {
+      width: 100%;
+      height: 22px;
+      background: #ffe3ec;
+      border-radius: 999px;
+      padding: 3px;
+      margin: 14px 0 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff85a8, #ff4d7d);
+      border-radius: 999px;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      color: #fff;
+      font-size: 11px;
+    }
+    .meter-label-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(200, 30, 80, 0.35);
+      pointer-events: none;
+    }
+    .heart-pulse-btn {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff6b95, #ff3b73);
+      color: #ffffff;
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(255, 59, 115, 0.35);
+      margin: 10px auto 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .heart-pulse-btn:active { transform: scale(0.86); }
+
+    /* Confetti Pieces */
+    .confetti-piece {
+      position: fixed;
+      top: -14px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      z-index: 50;
+      pointer-events: none;
+      animation: fallConfetti linear forwards;
+    }
+    @keyframes fallConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(620deg); opacity: 0; }
+    }
+
+    /* Peace Offerings */
+    .offerings-scroll {
+      max-height: 48dvh;
+      overflow-y: auto;
+      padding-right: 3px;
+      margin: 10px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .offering-card {
+      background: #ffffff;
+      border: 1.5px solid #f4dde6;
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px rgba(90, 45, 75, 0.06);
+    }
+    .offering-card.claimed {
+      background: #fff7fa;
+      border-color: #34d399;
+    }
+    .claimed-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+    .offering-card.claimed .claimed-pill { display: inline-block; }
+    .offering-icon-circle {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #f0f7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .offering-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      color: #231720;
+      margin-bottom: 4px;
+    }
+    .offering-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #5c4753;
+      margin-bottom: 6px;
+    }
+    .redeem-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #10b981;
+    }
+
+    /* Screen 6: Peace Treaty */
+    .treaty-scroll {
+      max-height: 56dvh;
+      overflow-y: auto;
+      padding-right: 3px;
+      margin-bottom: 12px;
+    }
+    .treaty-sheet {
+      background: #fffdf8;
+      border: 1.5px solid #f0dec0;
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .treaty-header {
+      text-align: center;
+      border-bottom: 1px dashed #e6d2b1;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .treaty-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      letter-spacing: 1.2px;
+      color: #2d1f29;
+    }
+    .treaty-header p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #7c6270;
+    }
+    .treaty-intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #4a3742;
+      margin-bottom: 10px;
+    }
+    .article-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #f3e4cb;
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .tick-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .article-box.checked .tick-box {
+      background: #ff5c8a;
+      border-color: #ff5c8a;
+    }
+    .article-text strong {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #9c7a8d;
+    }
+    .article-text span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #231720;
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #e6d2b1;
+      text-align: center;
+    }
+    .sig-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 20px;
+      color: #231720;
+      border-bottom: 1px solid #d6c5b8;
+      padding-bottom: 2px;
+    }
+    .sig-role {
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: #8c7080;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+    .sealed-stamp {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      background: #ff4d7d;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transform: rotate(12deg);
+      box-shadow: 0 6px 14px rgba(255, 77, 125, 0.35);
+      display: none;
+    }
+    .treaty-sheet.is-sealed .sealed-stamp { display: block; }
+    .treaty-footer-note {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: #8c7080;
+      margin-top: 10px;
+      font-weight: 700;
+      display: none;
+    }
+    .treaty-sheet.is-sealed .treaty-footer-note { display: block; }
+
+    /* Screen 7: Separate Last Page ("Peace treaty, signed") */
+    .final-celebration {
+      text-align: center;
+      padding: 10px 4px;
+    }
+    .final-celebration h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 28px;
+      color: #231720;
+      margin-bottom: 4px;
+    }
+    .dove-icon {
+      font-size: 30px;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: bearBob 2.4s ease-in-out infinite;
+    }
+    .new-beginnings {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #9c7a8d;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .final-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.5;
+      color: #3a2733;
+      margin-bottom: 14px;
+    }
+    .hearts-row {
+      font-size: 16px;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+    .sealed-record {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #059669;
+      margin-bottom: 16px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Song (Place song.mp3 in the same folder) -->
+  <audio id="bgSong" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating Clouds & Hearts -->
+  <div class="ambient-bg" id="ambientBg">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <button class="icon-btn" id="backBtn" onclick="goBack()" style="visibility:hidden;">‹</button>
+    <button class="music-pill" id="musicBtn" onclick="toggleSong()">🎵 Play Song</button>
+  </div>
+
+  <!-- SCREEN 1: INTRO CARD -->
+  <div class="card" id="screen-1">
+    <div class="kicker">SOMETHING MADE FOR YOU</div>
+    <div class="teddy-frame">
+      <video autoplay loop muted playsinline>
+        <source src="teddy1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <h1 class="serif-title">Aliza, Monish has something to say.</h1>
+    <p class="italic-sub">Tap to open. There's a little music, so turn the sound on.</p>
+    <button class="btn btn-pink" onclick="openFirstCard()">Open it 💕</button>
+  </div>
+
+  <!-- SCREEN 2: RUNAWAY YES BUTTON -->
+  <div class="card hidden" id="screen-2">
+    <div class="kicker">BEFORE ANYTHING ELSE</div>
+    <div class="teddy-frame" id="teddyFrameS2">
+      <video id="teddyVideoS2" autoplay loop muted playsinline>
+        <source src="tedy2.mp4" type="video/mp4">
+      </video>
+    </div>
+    <h1 class="serif-title" id="angryTitle">Still angry at me? Like, properly angry?</h1>
+    <p class="italic-sub" id="angrySub"></p>
+    <div class="dodge-arena">
+      <button class="runaway-btn" id="runawayYes" onmouseover="dodgeYes()" onclick="dodgeYes()">YES, I AM! 😤</button>
+      <button class="btn btn-soft" id="noNotReallyBtn" onclick="goTo(3)">No, not really...</button>
+      <button class="btn btn-pink hidden" id="fineListenBtn" onclick="goTo(3)">Fine, I'll listen 🥰</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: TYPEWRITER LETTER -->
+  <div class="card hidden" id="screen-3">
+    <div class="kicker">A PEACE OFFERING · ABOUT THE DAY I FORGOT</div>
+    <div class="letter-card">
+      <div class="letter-watermark-heart">♥</div>
+      <div class="letter-greeting">Dear Aliza,</div>
+      <div class="writing-tag" id="writingStatus">✍️ writing this for you • • •</div>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-sign" id="letterSign"></div>
+    </div>
+    <div class="teddy-frame" style="width:88px;height:88px;margin:0 auto 10px;">
+      <video autoplay loop muted playsinline>
+        <source src="teddy1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button class="btn btn-gold" id="letterNextBtn" disabled onclick="goTo(4)">Writing...</button>
+  </div>
+
+  <!-- SCREEN 4: FORGIVENESS METER -->
+  <div class="card hidden" id="screen-4">
+    <div class="kicker">FORGIVENESS METER 💕</div>
+    <div class="teddy-frame">
+      <video id="teddyVideoS4" autoplay loop muted playsinline>
+        <source src="teddy1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="meter-track">
+      <div class="meter-fill" id="meterFill">♥</div>
+      <div class="meter-label-center" id="meterPercentText">0% FORGIVEN</div>
+    </div>
+    <p class="italic-sub" id="meterHint" style="font-size:13px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;">
+      TAP THE HEART. EACH TAP HEALS A LITTLE.
+    </p>
+    <button class="heart-pulse-btn" onclick="tapHeart()">♥</button>
+    <div>
+      <button class="btn btn-pink hidden" id="meterNextBtn" onclick="goTo(5)">Next →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: PEACE OFFERINGS -->
+  <div class="card hidden" id="screen-5">
+    <div class="kicker">PEACE OFFERINGS</div>
+    <h1 class="serif-title">A few bribes, in good faith.</h1>
+    <p class="italic-sub">Tap one to claim it.</p>
+    <div class="offerings-scroll">
+      <div class="offering-card" onclick="toggleOffering(this)">
+        <span class="claimed-pill">CLAIMED ✓</span>
+        <div class="offering-icon-circle">🌷</div>
+        <div class="offering-title">FRESH BLOOMS</div>
+        <div class="offering-desc">One bouquet, delivered — plus forehead kisses on demand</div>
+        <div class="redeem-tag">✓ REDEEMABLE ANYTIME</div>
+      </div>
+      <div class="offering-card" onclick="toggleOffering(this)">
+        <span class="claimed-pill">CLAIMED ✓</span>
+        <div class="offering-icon-circle">🧸</div>
+        <div class="offering-title">LONG TEDDY HUG</div>
+        <div class="offering-desc">As long as you want whenever we meet next</div>
+        <div class="redeem-tag">✓ REDEEMABLE ANYTIME</div>
+      </div>
+      <div class="offering-card" onclick="toggleOffering(this)">
+        <span class="claimed-pill">CLAIMED ✓</span>
+        <div class="offering-icon-circle">☕</div>
+        <div class="offering-title">WARM CHAI & SNACKS</div>
+        <div class="offering-desc">Your favorite treat whenever you need a comfort break</div>
+        <div class="redeem-tag">✓ REDEEMABLE ANYTIME</div>
+      </div>
+    </div>
+    <button class="btn btn-pink" onclick="goTo(6)">Continue to treaty →</button>
+  </div>
+
+  <!-- SCREEN 6: PEACE TREATY -->
+  <div class="card hidden" id="screen-6">
+    <div class="kicker">THE PEACE TREATY</div>
+    <h1 class="serif-title">Read it. Tick it. Sign it.</h1>
+    <div class="treaty-scroll">
+      <div class="treaty-sheet" id="treatySheet">
+        <div class="sealed-stamp">SEALED</div>
+        <div class="treaty-header">
+          <h3>PEACE TREATY</h3>
+          <p>between Monish and Aliza</p>
+        </div>
+        <p class="treaty-intro">
+          I, Monish, fully aware that I messed up, hereby promise Aliza the following — and agree to be held to every line:
+        </p>
+
+        <div class="article-box checked" onclick="toggleArticle(this)">
+          <div class="tick-box">✓</div>
+          <div class="article-text">
+            <strong>ARTICLE 1</strong>
+            <span>Listen first, defend never</span>
+          </div>
+        </div>
+
+        <div class="article-box checked" onclick="toggleArticle(this)">
+          <div class="tick-box">✓</div>
+          <div class="article-text">
+            <strong>ARTICLE 2</strong>
+            <span>Remember the dates that matter to you</span>
+          </div>
+        </div>
+
+        <div class="article-box" onclick="toggleArticle(this)">
+          <div class="tick-box"></div>
+          <div class="article-text">
+            <strong>ARTICLE 3</strong>
+            <span>Chai on your bad days, without being asked</span>
+          </div>
+        </div>
+
+        <div class="sig-grid">
+          <div>
+            <div class="sig-name">Monish</div>
+            <div class="sig-role">THE SORRY PARTY</div>
+          </div>
+          <div>
+            <div class="sig-name" style="color:#9ca3af;">Aliza</div>
+            <div class="sig-role">THE FORGIVING HEART</div>
+          </div>
+        </div>
+
+        <div class="treaty-footer-note">SIGNED AND SEALED · 3 PROMISES ON RECORD</div>
+      </div>
+    </div>
+
+    <div class="italic-sub" style="font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">
+      EVERYTHING'S IN ORDER. SEAL IT.
+    </div>
+    <button class="btn btn-pink" onclick="goToFinalPage()">Sign & seal 🕊️</button>
+  </div>
+
+  <!-- SCREEN 7: SEPARATE LAST PAGE ("Peace treaty, signed") -->
+  <div class="card hidden" id="screen-7">
+    <div class="kicker">SIGNED AND SEALED · COLD WAR OVER</div>
+    <div class="final-celebration">
+      <h2>Peace treaty, signed</h2>
+      <div class="dove-icon">🕊️</div>
+      <div class="new-beginnings">NEW BEGINNINGS AHEAD</div>
+      <div class="final-quote">
+        “Thank you for reading every word, Aliza.<br>
+        I'm not perfect — but I'm yours, and I'll<br>
+        keep every article up there.”
+      </div>
+      <div class="hearts-row">❤️ ❤️ ❤️ ❤️ ❤️</div>
+      <div class="sealed-record">Sealed. The treaty is on record.</div>
+      <button class="btn btn-soft" onclick="replayAll()">↻ Replay</button>
+    </div>
+  </div>
+
+  <script>
+    const ambientBg = document.getElementById('ambientBg');
+    const heartChars = ['💗', '💕', '✨', '💖'];
+    for (let i = 0; i < 8; i++) {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = heartChars[i % heartChars.length];
+      h.style.left = (8 + i * 12) + '%';
+      h.style.animationDuration = (9 + (i % 5) * 2.2) + 's';
+      h.style.animationDelay = (-i * 1.8) + 's';
+      ambientBg.appendChild(h);
+    }
+
+    function swapVideoSource(videoId, newSrc) {
+      const vid = document.getElementById(videoId);
+      if (!vid) return;
+      const currentSrc = vid.getAttribute('data-current');
+      if (currentSrc === newSrc) return;
+      vid.setAttribute('data-current', newSrc);
+      vid.src = newSrc;
+      vid.load();
+      vid.play().catch(() => {});
+    }
+
+    swapVideoSource('teddyVideoS2', 'tedy2.mp4');
+    swapVideoSource('teddyVideoS4', 'teddy1.mp4');
+
+    let currentScreen = 1;
+    let dodges = 0;
+    let forgiveness = 0;
+    let letterPlayed = false;
+
+    const LETTER_BODY = `I forgot something that mattered to you,
+and "I was busy" isn't good enough. If it's
+special to you, it's special to me. I'm sorry.`;
+
+    function openFirstCard() {
+      tryPlaySong();
+      goTo(2);
+    }
+
+    function goTo(step) {
+      for (let i = 1; i <= 7; i++) {
+        const s = document.getElementById(`screen-${i}`);
+        if (s) s.classList.add('hidden');
+      }
+      document.getElementById(`screen-${step}`).classList.remove('hidden');
+      currentScreen = step;
+      document.getElementById('backBtn').style.visibility = step > 1 ? 'visible' : 'hidden';
+
+      if (step === 3 && !letterPlayed) {
+        startLetterTypewriter();
+      }
+    }
+
+    function goBack() {
+      if (currentScreen > 1) {
+        goTo(currentScreen - 1);
+      }
+    }
+
+    function dodgeYes() {
+      dodges++;
+      const yesBtn = document.getElementById('runawayYes');
+      const title = document.getElementById('angryTitle');
+      const sub = document.getElementById('angrySub');
+      const frame = document.getElementById('teddyFrameS2');
+
+      const dx = (Math.random() * 140) - 70;
+      const dy = (Math.random() * 46) - 23;
+      yesBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+      frame.classList.remove('shake');
+      void frame.offsetWidth;
+      frame.classList.add('shake');
+
+      if (dodges === 1) {
+        title.innerHTML = `Oye... itna gussa? <span style="font-size:22px;">🥺</span><br>Please...`;
+        sub.textContent = "";
+        swapVideoSource('teddyVideoS2', 'tedy2.mp4');
+      } else if (dodges === 2) {
+        title.innerHTML = `Aliza, please na <span style="font-size:22px;">🥺 💖</span>`;
+        sub.textContent = "";
+        swapVideoSource('teddyVideoS2', 'tedy2.mp4');
+      } else if (dodges === 3) {
+        title.innerHTML = `Fair. I earned that one <span style="font-size:22px;">🥺</span><br>but hear me out...`;
+        sub.textContent = "";
+        swapVideoSource('teddyVideoS2', 'tedy2.mp4');
+      } else {
+        title.innerHTML = `Okay. That one actually hurt <span style="font-size:22px;">💔</span>`;
+        sub.textContent = "It mattered to you, so it should have mattered to me. Just... one chance to explain?";
+        swapVideoSource('teddyVideoS2', 'teddy3.mp4');
+        yesBtn.classList.add('hidden');
+        document.getElementById('noNotReallyBtn').classList.add('hidden');
+        document.getElementById('fineListenBtn').classList.remove('hidden');
+      }
+    }
+
+    function startLetterTypewriter() {
+      letterPlayed = true;
+      const bodyEl = document.getElementById('letterBody');
+      const signEl = document.getElementById('letterSign');
+      const statusEl = document.getElementById('writingStatus');
+      const nextBtn = document.getElementById('letterNextBtn');
+
+      bodyEl.innerHTML = `<span class="cursor-blink">|</span>`;
+      signEl.textContent = "";
+      nextBtn.disabled = true;
+      nextBtn.textContent = "Writing...";
+
+      let i = 0;
+      const interval = setInterval(() => {
+        const typedSoFar = LETTER_BODY.slice(0, i + 1);
+        bodyEl.innerHTML = `${typedSoFar}<span class="cursor-blink">|</span>`;
+        i++;
+
+        if (i >= LETTER_BODY.length) {
+          clearInterval(interval);
+          bodyEl.textContent = LETTER_BODY;
+          signEl.textContent = "— Monish, who is sorry";
+          statusEl.textContent = "✍️ written from the heart";
+          nextBtn.disabled = false;
+          nextBtn.textContent = "I read it... what now?";
+        }
+      }, 32);
+    }
+
+    function tapHeart() {
+      if (forgiveness >= 100) return;
+      forgiveness = Math.min(100, forgiveness + 20);
+      document.getElementById('meterFill').style.width = forgiveness + "%";
+      document.getElementById('meterPercentText').textContent = forgiveness + "% FORGIVEN";
+
+      if (forgiveness >= 100) {
+        swapVideoSource('teddyVideoS4', 'teddy4.mp4');
+        document.getElementById('meterHint').textContent = "HEALED. THANK YOU 💕";
+        document.getElementById('meterNextBtn').classList.remove('hidden');
+        launchConfetti();
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff5c8a', '#ffd166', '#06d6a0', '#8338ec', '#4cc9f0'];
+      for (let i = 0; i < 36; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (Math.random() * 100) + 'vw';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        piece.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
+      }
+    }
+
+    function toggleOffering(card) {
+      card.classList.toggle('claimed');
+    }
+
+    function toggleArticle(box) {
+      box.classList.toggle('checked');
+      const tick = box.querySelector('.tick-box');
+      tick.textContent = box.classList.contains('checked') ? '✓' : '';
+    }
+
+    function goToFinalPage() {
+      document.getElementById('treatySheet').classList.add('is-sealed');
+      goTo(7);
+      launchConfetti();
+    }
+
+    function replayAll() {
+      dodges = 0;
+      forgiveness = 0;
+      letterPlayed = false;
+
+      const yesBtn = document.getElementById('runawayYes');
+      yesBtn.classList.remove('hidden');
+      yesBtn.style.transform = "none";
+      document.getElementById('noNotReallyBtn').classList.remove('hidden');
+      document.getElementById('fineListenBtn').classList.add('hidden');
+      document.getElementById('angryTitle').textContent = "Still angry at me? Like, properly angry?";
+      document.getElementById('angrySub').textContent = "";
+      swapVideoSource('teddyVideoS2', 'tedy2.mp4');
+
+      document.getElementById('meterFill').style.width = "0%";
+      document.getElementById('meterPercentText').textContent = "0% FORGIVEN";
+      document.getElementById('meterHint').textContent = "TAP THE HEART. EACH TAP HEALS A LITTLE.";
+      document.getElementById('meterNextBtn').classList.add('hidden');
+      swapVideoSource('teddyVideoS4', 'teddy1.mp4');
+
+      document.getElementById('treatySheet').classList.remove('is-sealed');
+
+      goTo(1);
+    }
+
+    function tryPlaySong() {
+      const audio = document.getElementById('bgSong');
+      const btn = document.getElementById('musicBtn');
+      audio.play().then(() => {
+        btn.textContent = "🔊 Playing";
+      }).catch(() => {});
+    }
+
+    function toggleSong() {
+      const audio = document.getElementById('bgSong');
+      const btn = document.getElementById('musicBtn');
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = "🔊 Playing";
+        }).catch(() => {});
+      } else {
+        audio.pause();
+        btn.textContent = "🎵 Play Song";
+      }
+    }
+  </script>
+</body>
+</html>
